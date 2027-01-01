@@ -1,0 +1,147 @@
+:root {
+  --ink: #101214;
+  --surface: #1a1d20;
+  --surface-hover: #26151a;
+  --line: #2c3036;
+  --rule: #3a3f46;
+  --muted: #bbb;
+  --red: #c50313;
+  --red-soft: #ff5a66;
+  --wine: #9c0619;
+  --wine-dark: #500511;
+
+  --font-body: "Figtree Variable", system-ui, sans-serif;
+  --font-text: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Filled in by the header once it knows its own size */
+  --header-height: 100px;
+  --header-bottom: 110px;
+
+  /* Distance from the top of a home page section to its title */
+  --section-top: 2.4rem;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--ink);
+  color: #fff;
+  font: 1rem/1.55 var(--font-body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red-soft);
+  outline-offset: 3px;
+}
+
+.icon {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.4;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 20;
+  top: -4rem;
+  left: 1rem;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Reads normally for screen readers and search engines, takes no space on screen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  :root {
+    --header-height: 58px;
+    --header-bottom: 68px;
+    --section-top: max(
+      calc(var(--header-bottom) + clamp(1.4rem, 5.5svh, 4rem)),
+      calc(50svh - 15.5rem)
+    );
+  }
+}
+
+/* Small laptops: bring titles closer to the header so a section fits on one screen */
+@media (min-width: 1000px) and (max-height: 620px) {
+  :root {
+    --section-top: calc(var(--header-bottom) + 1rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

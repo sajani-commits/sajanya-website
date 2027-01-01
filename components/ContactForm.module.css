@@ -1,0 +1,246 @@
+.card {
+  position: relative;
+  width: min(100%, 25rem);
+  padding: 1.4rem 1.5rem 1.3rem;
+  border: 1px solid #30353c;
+  border-radius: 16px;
+  background: #17191c;
+  box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+  line-height: 1.2;
+}
+
+.heading strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.heading span {
+  color: #a3a7ad;
+  font-size: 0.78rem;
+}
+
+.progress {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 1.1rem;
+}
+
+.progress span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: #33383f;
+  transition: background 0.3s;
+}
+
+.progress .done {
+  background: var(--red);
+}
+
+.fields {
+  display: grid;
+  gap: 0.9rem;
+  animation: appear 0.45s both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12%) scale(0.85);
+  }
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: #e3e5e8;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fields small {
+  color: #9a9fa6;
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.fields input,
+.fields textarea {
+  width: 100%;
+  border: 1px solid #383d45;
+  border-radius: 8px;
+  outline: 0;
+  background: #0f1113;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.fields input {
+  height: 2.6rem;
+  padding: 0 0.8rem;
+}
+
+.fields textarea {
+  height: 7.05rem;
+  padding: 0.6rem 0.8rem;
+  line-height: 1.45;
+  resize: none;
+}
+
+.fields input:focus,
+.fields textarea:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgb(197 3 19 / 25%);
+}
+
+.error {
+  margin-top: 0.6rem;
+  color: #ff7a83;
+  font-size: 0.75rem;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.5rem;
+  margin-top: 1.1rem;
+}
+
+.promise {
+  color: #a3a7ad;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.back {
+  padding: 0.5rem 1.1rem 0.5rem 0;
+  color: #b9bdc3;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.next {
+  flex: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  background: var(--red);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.next:hover {
+  background: #da0a1c;
+}
+
+.next:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  padding-block: 2.2rem 2.1rem;
+  outline: 0;
+  text-align: center;
+  animation: appear 0.45s both;
+}
+
+.sent svg {
+  width: 3.4rem;
+  height: 3.4rem;
+  margin: 0.5rem 0 0.6rem;
+  padding: 0.85rem;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 0 0.5rem rgb(197 3 19 / 18%);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.sent h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.sent p {
+  color: #c3c7cc;
+}
+
+.sent button {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid #4a4f57;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.sent button:hover {
+  border-color: var(--red);
+}
+
+@media (min-width: 760px) {
+  .fields input,
+  .fields textarea {
+    font-size: 0.88rem;
+  }
+}
+
+@media (min-width: 760px) and (max-height: 620px) {
+  .card {
+    padding: 1rem 1.3rem 0.9rem;
+  }
+
+  .progress {
+    margin-bottom: 0.7rem;
+  }
+
+  .fields {
+    gap: 0.6rem;
+  }
+
+  .fields label {
+    gap: 0.28rem;
+  }
+
+  .fields input {
+    height: 2.2rem;
+  }
+
+  .fields textarea {
+    height: 6.2rem;
+  }
+
+  .buttons {
+    min-height: 2.2rem;
+    margin-top: 0.75rem;
+  }
+
+  .next {
+    padding: 0.55rem 1.3rem;
+  }
+
+  .sent {
+    padding-block: 1.8rem 1.7rem;
+  }
+}

@@ -1,0 +1,21 @@
+.copy {
+  flex: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 7px;
+  background: #262b30;
+  color: #e3e5e8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.copy:hover {
+  background: #363c43;
+}
+
+@media (min-width: 760px) {
+  .copy {
+    min-width: 4.2rem;
+    padding: 0.45rem 0.8rem;
+  }
+}

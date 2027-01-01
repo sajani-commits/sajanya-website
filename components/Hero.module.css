@@ -1,0 +1,182 @@
+.hero {
+  --band-height: clamp(8.4rem, 23svh, 11rem);
+  --portrait-width: min(100vw, 62svh);
+  --name-size: 23.5vw;
+
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.name {
+  position: absolute;
+  top: calc(var(--header-height) + 2.2rem);
+  left: 0;
+  right: 0;
+  color: #7a0c20;
+  font: 400 var(--name-size) / 0.72 var(--font-display);
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.name small {
+  color: #fff;
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+}
+
+.band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--band-height);
+  background: #5a0716;
+}
+
+.portrait {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--portrait-width);
+  height: auto;
+  margin: auto;
+  animation: rise 1.7s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.headline {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 4.6rem;
+  padding: 2.5rem 1.2rem 0.3rem;
+  background: linear-gradient(transparent, #5a0716 60%);
+  font-size: 1.9rem;
+  line-height: 1;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.actions {
+  position: absolute;
+  z-index: 3;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid #fff;
+  border-radius: 99px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.actions .primary {
+  background: #fff;
+  color: var(--ink);
+}
+
+.secondary {
+  color: #fff;
+}
+
+@media (min-width: 760px) {
+  .hero {
+    --band-height: clamp(10.5rem, 29svh, 13rem);
+    --portrait-width: min(42vw, 57svh);
+    --name-size: min(30vw, 62svh);
+    --side: clamp(1.5rem, 4vw, 4rem);
+  }
+
+  /* The portrait is 1.4136 times as tall as it is wide. The name starts just above the head
+     and never slides under the header. */
+  .name {
+    top: auto;
+    bottom: min(
+      calc(1.4136 * var(--portrait-width) + 1.25rem - 0.72 * var(--name-size)),
+      calc(100svh - 5.75rem - 0.72 * var(--name-size))
+    );
+  }
+
+  .inner {
+    position: relative;
+    display: inline-block;
+  }
+
+  .name small {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-right: 0.5em;
+    font-size: clamp(1.3rem, min(7svh, 3vw), 3.4rem);
+    transform: translateY(-50%);
+  }
+
+  .headline,
+  .actions {
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    width: calc(50% - var(--portrait-width) / 2 - var(--side) - 0.8rem);
+    height: var(--band-height);
+  }
+
+  .headline {
+    left: var(--side);
+    right: auto;
+    max-width: 26rem;
+    padding: 0;
+    background: none;
+    font-size: calc(clamp(2rem, 3.6vw, 3.25rem) - 10px);
+    line-height: 1.08;
+    text-align: left;
+    text-wrap: wrap;
+  }
+
+  .actions {
+    left: auto;
+    right: var(--side);
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 21rem;
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 1150px) {
+  .hero {
+    --band-height: clamp(11rem, 31.5svh, 16rem);
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+  }
+}

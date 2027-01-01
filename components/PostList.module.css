@@ -1,0 +1,85 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #3d434b;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.filters button[aria-pressed="true"] {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.3rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.card:hover {
+  border-color: var(--red);
+  box-shadow: 0 14px 30px rgb(197 3 19 / 25%);
+  transform: translateY(-4px);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+}
+
+.card > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.card h2 {
+  font: 700 1.08rem/1.35 var(--font-body);
+}
+
+.card p {
+  color: #b9bdc3;
+  font-size: 0.9rem;
+}
+
+.card .category {
+  color: var(--red-soft);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.card .meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.meta strong {
+  color: #fff;
+}

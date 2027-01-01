@@ -1,0 +1,19 @@
+.button {
+  position: fixed;
+  z-index: 9;
+  right: 1rem;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--wine);
+  font-size: 1.3rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.visible {
+  opacity: 1;
+  pointer-events: auto;
+}

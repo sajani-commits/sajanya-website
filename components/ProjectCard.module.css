@@ -1,0 +1,64 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1.7rem;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--wine), #14070b 80%);
+  font-family: var(--font-text);
+}
+
+.card:nth-child(3n + 2) {
+  background: linear-gradient(160deg, var(--wine-dark), #14070b);
+}
+
+.card:nth-child(3n) {
+  background: linear-gradient(160deg, #4a4550, #14070b);
+}
+
+.card h2,
+.card h3 {
+  display: flex;
+  align-items: flex-end;
+  min-height: 3.3em;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.card p {
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(255 255 255 / 22%);
+  color: #eee;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.card a {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.65rem 1.3rem;
+  border-radius: 99px;
+  background: #fff;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 35%);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    color 0.2s;
+}
+
+.card a:hover {
+  background: var(--red);
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+@media (min-width: 760px) {
+  .card h2,
+  .card h3 {
+    min-height: 2.2em;
+  }
+}

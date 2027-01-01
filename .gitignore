@@ -1,0 +1,21 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+
+# environment files, never commit real keys
+.env*
+!.env.example
+
+# system and editor
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+
+# generated
+next-env.d.ts
+*.tsbuildinfo
+.vercel/

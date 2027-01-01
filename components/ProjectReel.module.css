@@ -1,0 +1,138 @@
+.section {
+  --card-width: calc(min(80vw, 25rem) - 20px);
+  --card-gap: 1.2rem;
+
+  position: relative;
+  z-index: 1;
+  /* One screen, plus the scrolling that moves three cards at 1.4 times the scroll speed */
+  height: calc(100svh + 3 * (var(--card-width) + var(--card-gap)) / 1.4);
+  border-top: 1px solid var(--rule);
+  background: var(--ink);
+  font-family: var(--font-text);
+}
+
+.viewport {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100svh;
+  padding-top: 5rem;
+  overflow: clip;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 50px;
+  padding: 0 6%;
+}
+
+.heading h2 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+}
+
+.controls {
+  display: flex;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.controls button,
+.controls a {
+  display: grid;
+  place-items: center;
+  height: 2.7rem;
+  border: 1px solid #4a4f57;
+  border-radius: 99px;
+}
+
+.controls button {
+  width: 2.7rem;
+  font-size: 1.1rem;
+}
+
+.controls button:hover {
+  border-color: var(--red);
+  background: var(--red);
+}
+
+.controls a {
+  padding: 0 1.3rem;
+  border-color: var(--red);
+  background: var(--red);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.reel {
+  display: flex;
+  gap: var(--card-gap);
+  width: max-content;
+  padding: 0 6vw;
+}
+
+.sliding {
+  transition: transform 0.35s;
+}
+
+.item {
+  flex: none;
+  width: var(--card-width);
+  min-height: calc(min(52svh, 23rem) - 20px);
+}
+
+.progress {
+  height: 3px;
+  margin: 0.8rem 6% 0;
+  background: #2c2432;
+}
+
+.progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--red);
+}
+
+@media (min-width: 760px) {
+  .viewport {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    align-items: start;
+    padding-top: calc(var(--section-top) + clamp(1rem, 6svh, 3rem));
+  }
+
+  .heading {
+    margin-bottom: 50px;
+    transform: translateY(calc(clamp(1rem, 7.2svh, 3.5rem) - 35px));
+  }
+
+  .reel {
+    align-self: end;
+    padding-right: 0;
+  }
+
+  .progress {
+    margin-bottom: 4rem;
+  }
+}
+
+@media (min-width: 1000px) and (max-height: 620px) {
+  .heading {
+    margin-bottom: 50px;
+  }
+
+  .controls button,
+  .controls a {
+    height: 2.4rem;
+  }
+
+  .progress {
+    margin-top: 0.55rem;
+  }
+}
